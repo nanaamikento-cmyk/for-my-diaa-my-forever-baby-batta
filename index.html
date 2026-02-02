@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Message & Hearts Page</title>
+  <style>
+    /* ----- Body & Container ----- */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: radial-gradient(circle, #ffb6c1, #ff69b4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Times New Roman', serif;
+      color: black;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 1;
+    }
+
+    #message {
+      font-size: 24px;
+      margin-bottom: 20px;
+      padding: 15px;
+      white-space: pre-line; /* allows \n for line breaks */
+    }
+
+    /* GIF with floating animation */
+    #gif {
+      display: block;
+      margin: 20px auto;
+      max-width: 250px;
+      border-radius: 15px;
+      animation: floatGif 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatGif {
+      0% {
+        transform: translateY(0px);
+      }
+      100% {
+        transform: translateY(-15px);
+      }
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ff1493;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff69b4;
+    }
+
+    /* Floating emojis */
+    .floating {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp 6s linear forwards;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(0, -150px) scale(1.2);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="message">Click NEXT 💗</div>
+    <img id="gif" src="https://i.imgur.com/rYU1I5h.gif" alt="Cute GIF">
+    <button id="nextBtn">NEXT</button>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/xocv9h.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const messages = [
+        "Thank you for everything\nyou've done for me my baby boy.",
+        "Your existence lights up my universe,\nthank you for being mine.",
+        "I love you more than I could ever tell\nmy kindhearted baby.",
+        "I WILL LOVE YOU TILL THE END\nOF TIME MY DIAA."
+      ];
+
+      let index = 0;
+      const messageBox = document.getElementById("message");
+      const button = document.getElementById("nextBtn");
+      const music = document.getElementById("bgMusic");
+      const gif = document.getElementById("gif");
+
+      // Play music immediately on first click
+      button.addEventListener("click", () => {
+        if (index < messages.length) {
+          messageBox.textContent = messages[index];
+          gif.style.display = "block"; // ensure GIF shows
+          spawnFloating(5); // spawn a few hearts/kisses on click
+
+          if (index === 0) {
+            music.currentTime = 0;
+            music.play();
+          }
+
+          index++;
+        } else {
+          messageBox.textContent = "💖 Forever 💖";
+          button.disabled = true;
+        }
+      });
+
+      // Function to spawn emojis
+      function spawnFloating(count = 3) {
+        const options = ["❤", "💋"];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("div");
+          el.className = "floating";
+          el.textContent = options[Math.floor(Math.random() * options.length)];
+          el.style.left = Math.random() * window.innerWidth + "px";
+          el.style.top = Math.random() * window.innerHeight + "px";
+          el.style.fontSize = Math.random() * 25 + 15 + "px";
+          el.style.opacity = Math.random() * 0.7 + 0.3;
+          document.body.appendChild(el);
+
+          setTimeout(() => {
+            el.remove();
+          }, 6000);
+        }
+      }
+
+      // Continuous sparse floating emojis from start
+      setInterval(() => {
+        spawnFloating(2); // 2 emojis every 0.7s
+      }, 700);
+    });
+  </script>
+
+</body>
+</html>
